@@ -6,7 +6,9 @@ Design: [Figma](https://www.figma.com/design/M7WVf5H01hjxrC5Y5djuJ8)
 
 ## Run it
 
-No build step. Serve the `site` folder and open it:
+No build step. On a Mac, double-click `start.command`. It starts a local server and opens the site.
+
+Or do it by hand:
 
 ```sh
 cd site
