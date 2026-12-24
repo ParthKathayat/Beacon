@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beacon for taxi fleets</title>
+<meta name="claude:search" content="Website and working demo app for Beacon, a plug-in device that spots engine faults in taxis and messages the fleet owner. Visitors pull a 3D black and yellow taxi apart, drive through 52 real trips and price their fleet, then open an app with fleet, diagnosis, trips, claims and data sharing, plus an insurer side with customers, requests, claims and pricing. Black, yellow and warm paper, giant condensed type.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div id="home">
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/logo.webp" width="37" height="36" alt="">Beacon</a>
+  <nav aria-label="Main"><a href="#drive">How it works</a><a href="#cabs">Your fleet</a><a href="#proof">Proof</a><a href="#price">Price</a><a href="#team">Team</a></nav>
+  <a class="btn y" href="#fleet">Open the app</a>
+</header>
+
+<main id="main">
+<!-- Opening: one cab, whole or in pieces -->
+<section class="hero" id="top" data-open="0">
+  <h1><span class="q" id="h-shut">Looks<br>fine.</span><span class="a" id="h-open">It<br>isn’t.</span></h1>
+  <div class="stage hero-car" id="hero-car"><img class="poster" src="img/whole.webp" width="1600" height="1088" alt="A black and yellow taxi, number plate RJ 15 AB 1234"><img class="poster p2" src="img/apart.webp" width="1600" height="1088" alt="" loading="lazy"><span class="pin" data-pin="hose"><b>Air hose, leaking</b></span></div>
+  <div class="say"><p class="q">That’s what the driver thinks too. Beacon reads the engine on every trip and tells you what’s really going on.</p><p class="a">A leaking air hose. The engine keeps adding fuel to make up for it, and nobody in the cab can tell.</p></div>
+  <div class="pull"><label for="pull" id="pull-l">Pull the cab apart</label><input type="range" id="pull" min="0" max="100" value="0" aria-valuetext="Whole"></div>
+</section>
+
+<!-- 52 real trips -->
+<section class="drive" id="drive">
+  <h2>Now drive it for 52&nbsp;trips.</h2>
+  <div class="intro"><p>This is one real petrol car. The line shows how hard its engine is correcting the fuel. Past 10%, Beacon speaks up.</p><div class="row"><button class="btn k" id="play">Play the trips</button><p class="note" id="trip-say" aria-live="polite"></p></div></div>
+  <div class="chart" id="trace"><svg role="img" aria-label="Fuel correction over 52 trips. It passes 10 percent at trip 24 and stays there."></svg><div class="flag" id="flag"></div></div>
+  <div class="road"><img src="img/side.webp" width="900" height="405" alt="" id="side"><input type="range" id="trip" min="1" max="52" value="24" aria-label="Trip number"><span>Trip 1</span><span>Trip 52</span></div>
+  <p class="src">Car 130 in the Vehicle Energy Dataset, Ann Arbor, US, 2017 to 2018.</p>
+</section>
+
+<!-- The message -->
+<section class="texts" id="alert">
+  <div><h2>Then it texts&nbsp;you.</h2><p>One message, in plain words, to whoever looks after the cabs. Tap a reply and the garage slot is held.</p><p class="src">Sample chat. Nothing is really sent.</p></div>
+  <div class="phone"><div class="screen"><header><img src="img/logo.webp" width="34" height="33" alt=""><div><b>Beacon</b><span>RJ 15 AB 1234</span></div></header><ol id="thread" aria-live="polite"></ol><div class="replies" id="replies"></div></div></div>
+</section>
+
+<!-- The fleet as number plates -->
+<section class="cabs" id="cabs">
+  <h2>Six cabs.<br>Fix this one first.</h2><p class="lead">Beacon sorts the whole fleet by who needs a garage soonest. The rest can keep earning.</p>
+  <div class="wall"><div class="big" id="big" aria-live="polite"></div><div class="list" id="plates"></div></div>
+</section>
+
+<!-- What we tested -->
+<section class="proof" id="proof">
+  <h2>We checked 151&nbsp;real cars. Fourteen had drifted.</h2>
+  <div class="dots" id="dots"></div>
+  <div class="cols"><p id="dot-say">Each mark is one car. The further right, the harder its engine works to correct the fuel.</p><p>That’s 14,450 trips by US petrol cars. We haven’t tested Indian cabs yet, and no garage has confirmed these faults. An early version also raised false alarms on 18 of 112 healthy cars, so every alert in the app asks the garage if it was right.</p></div>
+</section>
+
+<!-- Price -->
+<section class="price" id="price">
+  <h2>What would it cost&nbsp;you?</h2>
+  <figure><img src="img/device.webp" width="1300" height="447" alt="The Beacon display, its plug and cables" loading="lazy"><figcaption>₹2,799 once for each device, then ₹250 a month for each cab.</figcaption></figure>
+  <div class="ask"><label for="cabs-n">Cabs you run</label><output id="n-out" for="cabs-n">20</output><input type="range" id="cabs-n" min="1" max="300" value="20"></div>
+  <div class="sum"><span class="plate xl" id="total"></span><div><p class="big-s">for the whole first year, all in.</p><p id="pays"></p></div></div>
+</section>
+
+<!-- Close -->
+<section class="close" id="team">
+  <h2>Take it for a&nbsp;drive.</h2>
+  <img class="rear" src="img/rear.webp" width="1400" height="824" alt="The taxi from behind" loading="lazy">
+  <p>Break something, get the alert, book the garage and settle a claim. It all runs in your browser, on sample data.</p>
+  <a class="btn y" href="#fleet">Open the app</a>
+  <ul class="team" id="team-list"></ul>
+  <footer><span>Team TART, BITS Pilani</span><span>Car model: “Hot Hatchback” by vinish.dev, CC BY 4.0, recoloured</span></footer>
+</section>
+</main>
+</div>
+
+<div id="app" hidden>
+  <header class="bar" id="bar"></header>
+  <main id="view" tabindex="-1"></main>
+  <nav class="tabs" id="tabs" aria-label="App pages"></nav>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="home.js"></script>
+<script src="app.js"></script>
+<script type="module" src="car3d.js"></script>
+</body>
+</html>

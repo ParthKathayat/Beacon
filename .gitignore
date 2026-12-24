@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+3d/models/
+*.pkl
+ved*/
+.DS_Store
