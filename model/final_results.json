@@ -1,0 +1,109 @@
+{
+ "false_per_1000": 0.92,
+ "alarms": 11,
+ "trips": 11934,
+ "cars": 151,
+ "caught": {
+  "air leak 2": 29,
+  "air leak 3": 86,
+  "air leak 4": 100,
+  "air leak 6": 100,
+  "air sensor reads low 5": 52,
+  "air sensor reads low 10": 97,
+  "air sensor reads low 15": 99,
+  "air sensor reads high 5": 33,
+  "air sensor reads high 10": 74,
+  "air sensor reads high 15": 87,
+  "weak fuel supply (never trained on) 0": 57
+ },
+ "cause": {
+  "ML at alarm": {
+   "air leak": {
+    "right": 77,
+    "unsure": 8,
+    "wrong": 15
+   },
+   "air sensor reads low": {
+    "right": 80,
+    "unsure": 12,
+    "wrong": 8
+   },
+   "air sensor reads high": {
+    "right": 99,
+    "unsure": 0,
+    "wrong": 1
+   },
+   "weak fuel supply (never trained on)": {
+    "right": 0,
+    "unsure": 100,
+    "wrong": 0
+   }
+  },
+  "ML 10 trips later": {
+   "air leak": {
+    "right": 85,
+    "unsure": 10,
+    "wrong": 5
+   },
+   "air sensor reads low": {
+    "right": 93,
+    "unsure": 6,
+    "wrong": 1
+   },
+   "air sensor reads high": {
+    "right": 99,
+    "unsure": 0,
+    "wrong": 0
+   },
+   "weak fuel supply (never trained on)": {
+    "right": 0,
+    "unsure": 100,
+    "wrong": 0
+   }
+  },
+  "simple rule at alarm": {
+   "air leak": {
+    "right": 66,
+    "unsure": 1,
+    "wrong": 33
+   },
+   "air sensor reads low": {
+    "right": 87,
+    "unsure": 6,
+    "wrong": 6
+   },
+   "air sensor reads high": {
+    "right": 99,
+    "unsure": 0,
+    "wrong": 1
+   },
+   "weak fuel supply (never trained on)": {
+    "right": 0,
+    "unsure": 99,
+    "wrong": 1
+   }
+  },
+  "simple rule 10 later": {
+   "air leak": {
+    "right": 66,
+    "unsure": 0,
+    "wrong": 34
+   },
+   "air sensor reads low": {
+    "right": 95,
+    "unsure": 1,
+    "wrong": 3
+   },
+   "air sensor reads high": {
+    "right": 99,
+    "unsure": 0,
+    "wrong": 1
+   },
+   "weak fuel supply (never trained on)": {
+    "right": 0,
+    "unsure": 100,
+    "wrong": 0
+   }
+  }
+ }
+}

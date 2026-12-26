@@ -1,9 +1,15 @@
-// Real data: car 130 of the Vehicle Energy Dataset (Ann Arbor, US, 2017-18). Long-term fuel trim, one value per trip, and the day of the study.
-const TRIPS=[4.7,3.1,7,7.8,7.8,7.8,8.6,7,8.6,8.6,6.2,4.7,4.7,4.7,8.6,4.7,8.6,7,10.9,10.9,12.5,10.2,11.7,12.5,11.7,10.9,10.9,8.6,10.2,8.6,10.9,9.4,10.2,12.5,12.5,10.9,13.3,10.9,15.6,15.6,11.7,15.6,13.3,13.3,11.7,15.6,17.2,21.9,20.3,18,6.2,12.5];
-const DAYS=[13,13,16,17,17,17,17,19,20,20,21,22,22,23,27,28,28,96,96,97,97,99,103,104,108,109,109,109,179,180,182,183,201,211,236,237,240,241,253,256,258,258,262,311,366,367,369,369,369,369,373,374];
-// Real data: typical fuel trim (absolute, percent) of the 151 petrol cars, sorted.
-const CARS=[.4,.8,.8,1.2,1.2,1.2,...Array(9).fill(1.6),2,2,2,2.1,...Array(15).fill(2.3),...Array(6).fill(2.7),...Array(13).fill(3.1),...Array(9).fill(3.5),...Array(9).fill(3.9),...Array(8).fill(4.3),...Array(11).fill(4.7),5.1,5.1,5.1,5.5,5.5,5.5,5.5,5.9,6.1,...Array(7).fill(6.2),...Array(6).fill(6.6),7,7,7,7,7.4,7.4,7.4,7.4,...Array(7).fill(7.8),...Array(5).fill(8.2),8.6,9.4,9.4,9.4,9.8,10.2,10.2,10.9,11.3,11.3,11.3,11.7,12.5,14.1,15.2,15.6,16.8,21.1,22.3];
-const TEAM=['Atharv Kulshrestha','Parth Kathayat','Ansh Kewalramani','Prachita Pande','Atharva Tomar','Hardik Jasuja'];
+// Real data: car 478 of the Vehicle Energy Dataset (Ann Arbor, US, 2017-18). Extra fuel the engine adds, in percent, one value per trip.
+const TRIPS=[9.4,10.9,10.3,10.7,11.5,9.6,11.9,10.7,13.1,8.6,8.9,9.8,10.7,10.2,13.9,11.9,11.7,12.7,9.8,12.7,13.5,11.2,8.6,8.6,8.6,7.4,9.2,10.2,9.2,8.8,10.5,8.6,7.6,7.0,9.2,9.6,9.1,9.4,5.9,10.5,10.0,14.3,18.8,17.6,15.4,14.8,13.7,14.5,19.7,20.3,25.3,24.6,12.0,17.6,27.0,18.2,19.3,34.3,17.0,19.8,14.8,18.4,22.7,22.1,10.5,22.0,18.9,17.8,20.7,23.8,22.9,20.7,10.2,7.1,21.5,21.2,15.8,18.6,25.6,13.9,16.5,28.9,18.2,18.1,22.7,15.4,17.8,25.2,18.0,20.5,18.8,32.0,25.8,11.1,16.3,27.3,24.0,18.6,35.4,16.0,17.2,14.7,17.6,13.4,16.8,17.6,21.3,24.2,29.2,31.6,19.3,18.2,14.8,16.9,16.0,22.9];
+// The typical value over the last five trips, which is what Beacon follows.
+const TYP=[9.4,10.2,9.4,10.3,10.9,10.9,11.3,10.9,11.3,10.7,10.7,10.0,9.9,9.6,11.0,11.6,12.0,12.7,12.8,12.6,12.6,12.3,12.0,11.2,9.8,9.4,8.6,9.5,9.2,9.2,9.4,9.4,9.0,8.4,8.8,8.6,8.2,9.0,9.1,9.6,9.7,10.2,11.1,14.3,15.6,16.0,16.0,14.8,14.8,15.4,18.5,19.6,19.7,19.0,24.5,19.6,18.7,20.6,19.9,19.7,19.7,18.4,17.2,19.3,18.2,20.5,20.2,19.6,19.8,21.1,21.1,21.3,21.1,19.8,18.8,18.8,15.9,18.8,19.7,19.3,16.5,18.1,17.8,17.4,18.8,18.7,17.8,18.8,18.2,18.9,20.1,20.5,21.2,20.0,19.0,18.8,18.7,16.8,20.5,20.1,18.6,17.3,17.0,16.2,16.2,16.6,17.4,18.6,20.0,22.0,22.9,22.5,19.0,17.9,16.9,16.5];
+const DAYS=[11,12,13,15,19,25,28,30,33,38,42,42,43,44,44,45,45,46,52,54,54,55,56,60,61,63,63,65,66,67,69,70,71,73,73,74,79,80,89,90,92,93,95,104,105,107,108,121,121,125,126,127,128,130,136,136,146,148,154,157,158,159,161,161,162,165,168,169,171,173,173,190,193,195,196,196,198,201,205,205,206,207,211,212,213,213,218,220,221,223,225,228,230,232,233,238,239,239,240,241,242,243,243,246,248,250,251,254,254,255,259,259,259,280,283,285];
+// What Beacon learned was normal for this car, the trip that raised the alert, and how many trips it learns from.
+const OWN_LO=6.1,OWN_HI=12.4,ALERT=45,LEARN=25;
+// Real data: how far each of the 151 cars moved from its own normal, as a percentage of the distance that raises an alert. Sorted.
+const CARS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,12,15,17,22,25,26,27,30,30,33,33,33,33,35,36,36,37,37,38,38,38,38,38,39,40,40,41,42,42,43,43,43,45,45,47,48,48,48,49,49,49,50,50,51,51,52,52,52,53,54,54,54,54,55,56,58,59,60,60,61,62,62,63,64,64,65,66,67,67,68,68,69,72,73,75,76,76,77,77,78,78,78,78,80,80,80,81,81,83,83,83,83,83,84,85,86,86,87,88,89,90,91,91,92,92,93,94,95,99,99,99,104,107,108,111,128,135,139,146,166,233,234];
+// Test results from model/final_results.json: percent caught within ten trips, and how often the cause was named right, unsure or wrong.
+const TESTS={leak:{n:'Air leak',u:' mm',s:[2,3,4,6],p:[29,86,100,100],why:[85,10,5]},low:{n:'Air sensor reads low',u:'%',s:[5,10,15],p:[52,97,99],why:[93,6,1]},high:{n:'Air sensor reads high',u:'%',s:[5,10,15],p:[33,74,87],why:[99,0,1]}};
+const TEAM=[['Parth Kathayat','parth'],['Shireen Kar','shireen'],['Hem Shah','hem']];
 
 // Everything below is sample data for the demo.
 const PARTS=[
@@ -15,7 +21,7 @@ const PARTS=[
 const FAULTS={
  air:{part:'hose',val:10.6,short:'Air hose leaking',title:'Leaking air hose',cause:'Air leak',code:'P0171',rank:3,when:'this week',act:'Hold a slot',
   why:'Extra air is slipping in, so the engine keeps adding fuel to make up for it.',todo:'Ask the garage to check the hose between the air filter and the engine for a split or a loose clamp.',
-  en:'has a leaking air hose. The engine has been adding extra fuel on 6 of the last 10 trips. Get it checked this week.',hi:'की एयर होज़ लीक कर रही है। पिछली 10 में से 6 ट्रिप में इंजन ने ज़्यादा फ़्यूल डाला है। इसी हफ़्ते गैराज में दिखा लें।'},
+  en:'has a leaking air hose. The engine is adding about 8% more fuel than this cab normally needs. Get it checked this week.',hi:'की एयर होज़ लीक कर रही है। इंजन इस गाड़ी के सामान्य से लगभग 8% ज़्यादा फ़्यूल डाल रहा है। इसी हफ़्ते गैराज में दिखा लें।'},
  battery:{part:'battery',val:11.9,short:'Battery slow to recover',title:'Weak battery',cause:'Weak battery',code:'P0562',rank:2,when:'this week',act:'Hold a slot',
   why:'It rested below 12.2 volts on three mornings in a row, so one cold start may not work.',todo:'Ask the garage to test the battery, and the alternator that charges it.',
   en:'has a weak battery. It rested below 12.2 volts three mornings in a row. Test it this week, before it fails to start.',hi:'की बैटरी कमज़ोर है। लगातार तीन सुबह वोल्टेज 12.2 से नीचे रहा। गाड़ी बंद पड़ने से पहले इसी हफ़्ते जाँच करा लें।'},
@@ -30,6 +36,13 @@ const CABS=[
  {id:'DL 3C AB 5678',car:'Innova',year:2021,driver:'Harpreet',odo:32100,fault:'',kml:12.4,skill:.93,fuel:91},
  {id:'UP 16 DT 2290',car:'Ertiga',year:2023,driver:'Dinesh',odo:27460,fault:'',kml:16.9,skill:.58,fuel:55},
  {id:'HR 38 X 9054',car:'Aura',year:2022,driver:'Vikas',odo:39015,fault:'',kml:18.1,skill:.85,fuel:62}];
+// Sample places and emergency contacts. The numbers are masked because they aren't real people.
+const PLACES={'RJ 15 AB 1234':'Kotputli on NH 48','HR 55 T 4821':'IFFCO Chowk, Gurugram','DL 1Z C 7306':'Dhaula Kuan, Delhi','DL 3C AB 5678':'Kashmere Gate, Delhi','UP 16 DT 2290':'Sector 62, Noida','HR 38 X 9054':'Badarpur, Faridabad'};
+const HELP={'RJ 15 AB 1234':[{n:'Sunita',r:'Wife',p:'98••• ••417'}],'HR 55 T 4821':[{n:'Kavita',r:'Wife',p:'99••• ••052'}],'DL 1Z C 7306':[{n:'Salma',r:'Mother',p:'97••• ••338'}],'DL 3C AB 5678':[{n:'Gurpreet',r:'Brother',p:'98••• ••906'}],'UP 16 DT 2290':[{n:'Rekha',r:'Wife',p:'95••• ••271'}],'HR 38 X 9054':[{n:'Anil',r:'Brother',p:'96••• ••640'}]};
+// What can be bought. The monthly fee is the same for all three.
+const FEE=250,KITS={lite:{n:'Lite',p:3000,d:'The plug. Early warnings, the fleet board and crash messages.'},screen:{n:'Lite with screen',p:4200,d:'The same plug, and a screen so the driver sees every alert.'},pro:{n:'Pro',p:5699,d:'The plug, the screen and a dashcam, with video proof for claims.'}};
+const KIT0={'RJ 15 AB 1234':'pro','HR 55 T 4821':'screen','HR 38 X 9054':'screen'}; // sample cabs with more than the plug
+const WAIT=15; // seconds the driver has to say they're okay
 const ROUTES=[['Pilani to Jaipur',210],['Jaipur to Delhi',268],['Delhi to Pilani',223],['Airport run, Delhi',41],['Gurugram to Noida',52],['Jaipur city',34],['Delhi to Agra',233],['Noida city',28],['Pilani to Jhunjhunu',48],['Delhi to Rohtak',74]];
 const GARAGES=['Verma Auto Works','QuickFix Garage','City Motors'];
 const WEAR=[['Engine oil',10000,.88],['Air filter',15000,.79],['Spark plugs',30000,.72],['Timing belt',90000,.55]];

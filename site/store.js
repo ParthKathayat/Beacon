@@ -23,7 +23,11 @@ const nightOf=c=>Math.round(rng(c.id+'n')()*34);
 // speed trace for one trip or clip
 function trace(seed,long){const r=rng('t'+seed),a=[];let v=0,go=30;for(let i=0;i<64;i++){if(i%7===0)go=r()<.16?0:(long?48:18)+r()*(long?42:34);v+=(go-v)*.42+(r()-.5)*4;a.push(Math.max(0,Math.round(v)));}a[0]=0;a[63]=0;a[62]=Math.min(a[62],12);return a;}
 const CRASH=[54,55,55,55,54,53,50,46,40,34,27,21,6,1,0,0,0,0,0,0,0],NEAR=[48,49,50,50,50,49,47,38,27,17,11,9,12,18,24,29,33,36,38,40,41];
-const clipsOf=c=>c.fresh?[]:c.id==='RJ 15 AB 1234'?[{id:'crash',t:'Crash at the junction',kind:'crash',ago:3,at:'18:45',sp:CRASH},{id:'near',t:'Near miss, hard braking',kind:'near',ago:8,at:'09:12',sp:NEAR},{id:'d1',t:'Delhi to Pilani',kind:'drive',ago:5,at:'11:20',sp:trace(7,1)}]
+// a crash the plug felt, once its messages have gone out, is saved as a moment too
+const felt=c=>S.crashes.filter(x=>x.cab===c.id&&x.st==='sent').map(x=>({id:x.id,t:'Crash near '+placeOf(c),kind:'crash',ago:Math.max(0,Math.round((Date.parse(day(0))-Date.parse(x.d))/864e5)),at:x.at,sp:CRASH,to:x.to}));
+const placeOf=c=>PLACES[c.id]||'its last known spot',helpOf=c=>c.help??=(HELP[c.id]||[]).map(x=>({...x}));
+const clipsOf=c=>[...felt(c),...saved(c)];
+const saved=c=>c.fresh?[]:c.id==='RJ 15 AB 1234'?[{id:'crash',t:'Crash at the junction',kind:'crash',ago:3,at:'18:45',sp:CRASH},{id:'near',t:'Near miss, hard braking',kind:'near',ago:8,at:'09:12',sp:NEAR},{id:'d1',t:'Delhi to Pilani',kind:'drive',ago:5,at:'11:20',sp:trace(7,1)}]
   :[{id:'near',t:'Near miss, hard braking',kind:'near',ago:6,at:'20:05',sp:NEAR.map((v,i)=>Math.round(v*(.9+(c.id.charCodeAt(4)%5)/20)))},{id:'d1',t:tripsOf(c)[0]?.name||'Last trip',kind:'drive',ago:1,at:'08:14',sp:trace(c.id.length+c.year,1)}];
 const daysAgo=n=>n===0?'Today':n===1?'Yesterday':nice(day(-n));
 
@@ -32,7 +36,7 @@ const seed=()=>({v:2,cabs:CABS.map(c=>({...c,wear:WEAR.map(([n,l,u],i)=>({n,life
     {id:1,to:'owner',cab:'RJ 15 AB 1234',fault:'air',at:'09:40',d:day(0),read:0},
     {id:2,to:'owner',cab:'HR 55 T 4821',fault:'battery',at:'06:15',d:day(0),read:0},
     {id:3,to:'owner',text:'BharatShield is asking to see data from RJ 15 AB 1234.',go:'sharing',at:'17:30',d:day(-1),read:0}],
-  bookings:[],checks:[{cab:'DL 1Z C 7306',fault:'Weak battery',v:'right',d:day(-31)},{cab:'UP 16 DT 2290',fault:'Air leak',v:'wrong',d:day(-24)},{cab:'HR 38 X 9054',fault:'Air leak',v:'right',d:day(-12)}],
+  crashes:[],bookings:[],checks:[{cab:'DL 1Z C 7306',fault:'Weak battery',v:'right',d:day(-31)},{cab:'UP 16 DT 2290',fault:'Air leak',v:'wrong',d:day(-24)},{cab:'HR 38 X 9054',fault:'Air leak',v:'right',d:day(-12)}],
   asks:[{id:'a1',cab:'RJ 15 AB 1234',who:'Gupta Cabs',fields:['score','trips','faults','odo'],days:30,why:'To work out next year’s premium',st:'sent',d:day(-1)},
     {id:'a2',cab:'DL 3C AB 5678',who:'Gupta Cabs',fields:['score','odo'],days:90,why:'Renewal discount',st:'approved',ok:['score','odo'],d:day(-40),until:day(50)},
     {id:'a3',cab:'UP 32 KL 6640',who:'Meena Kapoor',fields:['score'],days:30,why:'Renewal quote',st:'draft',d:day(-2)},
@@ -54,9 +58,13 @@ const bookingOf=c=>S.bookings.find(b=>b.cab===c.id&&!b.done);
 const urgency=c=>{const f=FAULTS[c.fault];return f?f.rank*10-(bookingOf(c)?5:0):0;};
 const healthLine=c=>{const f=FAULTS[c.fault];return f?f.short:'Running well';};
 const readOf=(c,p)=>{const f=FAULTS[c.fault];return f&&f.part===p.id?f.val:+(p.val+(p.id==='hose'?(rng(c.id)()-.5)*4:p.id==='battery'?(rng(c.id+'b')()-.5)*.3:p.id==='cooling'?Math.round((rng(c.id+'c')()-.5)*6):p.id==='cat'?(rng(c.id+'x')()-.5)*.12:0)).toFixed(p.id==='cat'?2:p.id==='hose'||p.id==='battery'?1:0);};
+// a cab's fuel correction is judged against its own normal, not one limit for every car
+const partOf=(c,p)=>{if(p.id!=='hose')return p;const n=+(p.val+(rng(c.id)()-.5)*4).toFixed(1);return{...p,lo:+(n-3.1).toFixed(1),hi:+(n+3.1).toFixed(1)};};
 const quietNow=()=>{const h=new Date().getHours();return S.set.quiet&&(h>=22||h<7);};
-function message(a){const c=cab(a.cab),f=FAULTS[a.fault];if(!f)return a.text||'';const car=c?c.car:'cab';return a.lang==='hi'||(!a.lang&&S.set.lang==='hi')?`${a.cab} ${f.hi}`:`Your ${car} ${f.en}`;}
+function message(a){const c=cab(a.cab),f=FAULTS[a.fault];if(!f)return a.text||'';const car=c?c.car:'cab';return UI==='hi'||a.lang==='hi'||(!a.lang&&S.set.lang==='hi')?`${a.cab} ${f.hi}`:`Your ${car} ${f.en}`;}
 function alertFor(c){const f=FAULTS[c.fault];if(!f)return;S.alerts=S.alerts.filter(a=>!(a.cab===c.id&&a.fault));S.alerts.unshift({id:nid(),to:'owner',cab:c.id,fault:c.fault,lang:S.set.lang,at:clock(),d:day(0),read:0,held:quietNow()&&f.rank<5});}
+const kitOf=c=>KITS[c.kit]?c.kit:KIT0[c.id]||'lite',seesIt=c=>kitOf(c)!=='lite';
+const crashText=(c,at)=>UI==='hi'||S.set.lang==='hi'?`${inHindi(c.driver)} की गाड़ी ${c.id} का शायद एक्सीडेंट हुआ है। समय ${at}, जगह ${inHindi(placeOf(c))}। ड्राइवर ने जवाब नहीं दिया। अभी फ़ोन करें। जवाब न मिले तो 112 पर कॉल करें।`:`${c.driver}’s cab ${c.id} may have crashed near ${placeOf(c)} at ${at}. We asked if everything is okay and got no answer. Please call ${c.driver} now. If nobody picks up, call 112.`;
 const tell=(to,text,go)=>S.alerts.unshift({id:nid(),to,text,go,at:clock(),d:day(0),read:0});
 const unread=side=>S.alerts.filter(a=>a.to===side&&!a.read).length;
 // what the insurer is allowed to see for a cab

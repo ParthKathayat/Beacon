@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Beacon for taxi fleets</title>
-<meta name="claude:search" content="Website and working demo app for Beacon, a plug-in device that spots engine faults in taxis and messages the fleet owner. Visitors pull a 3D black and yellow taxi apart, drive through 52 real trips and price their fleet, then open an app with fleet, diagnosis, trips, claims and data sharing, plus an insurer side with customers, requests, claims and pricing. Black, yellow and warm paper, giant condensed type.">
-<link rel="icon" href="data:,">
+<meta name="claude:search" content="Website and working demo app for Beacon, a plug-in device that spots engine faults in taxis and messages the fleet owner. Visitors pull a 3D black and yellow taxi apart, switch every word between Hindi and English, drive through 116 real trips, see which hidden faults it caught and price their fleet, then open an app with fleet, diagnosis, trips, claims and data sharing, plus an insurer side with customers, requests, claims and pricing. Black, yellow and warm paper, giant condensed type.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="theme-color" content="#151515">
 <link rel="stylesheet" href="site.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
@@ -14,8 +16,9 @@
 
 <div id="home">
 <header class="nav">
-  <a class="brand" href="#top"><img src="img/logo.webp" width="37" height="36" alt="">Beacon</a>
+  <a class="brand" href="#top"><img src="img/logo.svg" width="38" height="38" alt="">Beacon</a>
   <nav aria-label="Main"><a href="#drive">How it works</a><a href="#cabs">Your fleet</a><a href="#proof">Proof</a><a href="#price">Price</a><a href="#team">Team</a></nav>
+  <button class="lang" data-lang role="switch"></button>
   <a class="btn y" href="#fleet">Open the app</a>
 </header>
 
@@ -28,19 +31,25 @@
   <div class="pull"><label for="pull" id="pull-l">Pull the cab apart</label><input type="range" id="pull" min="0" max="100" value="0" aria-valuetext="Whole"></div>
 </section>
 
-<!-- 52 real trips -->
+<!-- One real car, trip by trip -->
 <section class="drive" id="drive">
-  <h2>Now drive it for 52&nbsp;trips.</h2>
-  <div class="intro"><p>This is one real petrol car. The line shows how hard its engine is correcting the fuel. Past 10%, Beacon speaks up.</p><div class="row"><button class="btn k" id="play">Play the trips</button><p class="note" id="trip-say" aria-live="polite"></p></div></div>
-  <div class="chart" id="trace"><svg role="img" aria-label="Fuel correction over 52 trips. It passes 10 percent at trip 24 and stays there."></svg><div class="flag" id="flag"></div></div>
-  <div class="road"><img src="img/side.webp" width="900" height="405" alt="" id="side"><input type="range" id="trip" min="1" max="52" value="24" aria-label="Trip number"><span>Trip 1</span><span>Trip 52</span></div>
-  <p class="src">Car 130 in the Vehicle Energy Dataset, Ann Arbor, US, 2017 to 2018.</p>
+  <h2>Now drive it for 116&nbsp;trips.</h2>
+  <div class="intro"><p>This is one real car. The line shows how much extra fuel its engine is adding. The pale band is what’s normal for this car. When the line leaves it and stays out, Beacon speaks up.</p><div class="row"><button class="btn k" id="play">Play the trips</button><p class="note" id="trip-say" aria-live="polite"></p></div></div>
+  <div class="chart" id="trace"><svg role="img" aria-label="Extra fuel over 116 trips. It leaves this car’s normal range around trip 43, and Beacon sends an alert at trip 45."></svg><div class="flag" id="flag"></div></div>
+  <div class="road"><img src="img/side.webp" width="900" height="405" alt="" id="side"><input type="range" id="trip" min="1" max="116" value="45" aria-label="Trip number"><span>Trip 1</span><span>Trip 116</span></div>
+  <p class="src">Car 478 in the Vehicle Energy Dataset, Ann Arbor, US, 2017 to 2018. No garage checked it, so nobody knows what the fault was.</p>
 </section>
 
 <!-- The message -->
 <section class="texts" id="alert">
   <div><h2>Then it texts&nbsp;you.</h2><p>One message, in plain words, to whoever looks after the cabs. Tap a reply and the garage slot is held.</p><p class="src">Sample chat. Nothing is really sent.</p></div>
-  <div class="phone"><div class="screen"><header><img src="img/logo.webp" width="34" height="33" alt=""><div><b>Beacon</b><span>RJ 15 AB 1234</span></div></header><ol id="thread" aria-live="polite"></ol><div class="replies" id="replies"></div></div></div>
+  <div class="phone"><div class="screen"><header><img src="img/logo.svg" width="36" height="36" alt=""><div><b>Beacon</b><span>RJ 15 AB 1234</span></div></header><ol id="thread" aria-live="polite"></ol><div class="replies" id="replies"></div></div></div>
+</section>
+
+<!-- The driver's screen -->
+<section class="glance" id="screen">
+  <div class="unit"><div id="drv" aria-live="polite"></div><div class="keys"><button id="drv-prev" aria-label="Previous message"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button id="drv-sel">select</button><button id="drv-next" aria-label="Next message"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div></div>
+  <div class="gl-r"><h2>The driver sees it&nbsp;too.</h2><p>A small screen on the dashboard says the same thing, in words a driver can use. Add it to the plug for ₹1,200. It’s built into Pro.</p><div class="chips" id="drv-c" role="group" aria-label="What the screen shows"></div><p class="src">How the screen would look. The hardware is still a concept.</p></div>
 </section>
 
 <!-- The fleet as number plates -->
@@ -49,17 +58,34 @@
   <div class="wall"><div class="big" id="big" aria-live="polite"></div><div class="list" id="plates"></div></div>
 </section>
 
+<!-- A crash -->
+<section class="hit" id="crash">
+  <h2>If it crashes, it texts&nbsp;home.</h2>
+  <div class="hit-in"><div class="cd"><output id="hc" role="timer">15</output><div><p id="hc-say" aria-live="polite"></p><div class="btns" id="hc-b"></div></div></div>
+  <div class="hit-r"><p>The plug feels the hard hit and sees the cab stop. The fleet manager knows straight away, and the driver is asked on their screen or phone. They get 15 seconds to say they’re okay. After that, it messages their family by itself.</p><div class="bub" id="hc-m"></div><p class="src">Sample message. Nothing is really sent.</p></div></div>
+</section>
+
 <!-- What we tested -->
 <section class="proof" id="proof">
-  <h2>We checked 151&nbsp;real cars. Fourteen had drifted.</h2>
+  <h2>We checked 151&nbsp;real cars. Eleven had drifted.</h2>
   <div class="dots" id="dots"></div>
-  <div class="cols"><p id="dot-say">Each mark is one car. The further right, the harder its engine works to correct the fuel.</p><p>That’s 14,450 trips by US petrol cars. We haven’t tested Indian cabs yet, and no garage has confirmed these faults. An early version also raised false alarms on 18 of 112 healthy cars, so every alert in the app asks the garage if it was right.</p></div>
+  <div class="cols"><p id="dot-say">Each mark is one car. The further right, the more it moved away from its own normal.</p><p>That’s 15,558 trips by petrol and hybrid cars in the US. No garage has checked those eleven, so we count every one as a false alarm. It comes to about one for every 1,000 trips. We haven’t tested Indian cabs yet, so every alert in the app asks the garage if it was right.</p></div>
+</section>
+
+<!-- Faults we hid -->
+<section class="tests" id="tests">
+  <h2>Then we hid faults in&nbsp;them.</h2>
+  <div class="ts"><div class="ts-l"><div class="chips" id="ts-k" role="group" aria-label="Kind of fault"></div><div class="ts-pic" id="ts-pic"></div><label for="ts-s" id="ts-l"></label><input type="range" id="ts-s" min="0" max="3" step="1" value="1"></div>
+  <div class="ts-r"><output id="ts-p" for="ts-s"></output><p class="big-s" id="ts-n" aria-live="polite"></p></div></div>
+  <div class="cols"><div><h3>Did it name the right cause?</h3><ul class="why" id="ts-w"></ul></div><p>These faults are simulated. We copied their shape from a test engine with real leaks and added them to real trips, in cars Beacon had never seen. A simple rule raises the alert. Machine learning then works out the cause, ten trips later.</p></div>
 </section>
 
 <!-- Price -->
-<section class="price" id="price">
+<section class="price" id="price" data-kit="lite">
   <h2>What would it cost&nbsp;you?</h2>
-  <figure><img src="img/device.webp" width="1300" height="447" alt="The Beacon display, its plug and cables" loading="lazy"><figcaption>₹2,799 once for each device, then ₹250 a month for each cab.</figcaption></figure>
+  <figure><div class="kit-pic"><img class="k-s" src="img/screen.webp" width="560" height="430" alt="The driver’s screen and its two mounts" loading="lazy"><img class="k-p" src="img/plug.webp" width="530" height="430" alt="The Beacon plug and its cable" loading="lazy"></div></figure>
+  <fieldset class="kits" id="kits"><legend>Pick what goes in the cab</legend></fieldset>
+  <p class="fee">You pay for the kit once, then ₹250 a month for each cab. Crash messages come with all three.</p>
   <div class="ask"><label for="cabs-n">Cabs you run</label><output id="n-out" for="cabs-n">20</output><input type="range" id="cabs-n" min="1" max="300" value="20"></div>
   <div class="sum"><span class="plate xl" id="total"></span><div><p class="big-s">for the whole first year, all in.</p><p id="pays"></p></div></div>
 </section>
@@ -71,7 +97,7 @@
   <p>Break something, get the alert, book the garage and settle a claim. It all runs in your browser, on sample data.</p>
   <a class="btn y" href="#fleet">Open the app</a>
   <ul class="team" id="team-list"></ul>
-  <footer><span>Team TART, BITS Pilani</span><span>Car model: “Hot Hatchback” by vinish.dev, CC BY 4.0, recoloured</span></footer>
+  <footer><img src="img/logo.svg" width="30" height="30" alt="Beacon"><span>Team TART, BITS Pilani</span><span>Car model: “Hot Hatchback” by vinish.dev, CC BY 4.0, recoloured</span></footer>
 </section>
 </main>
 </div>
@@ -84,6 +110,8 @@
 <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="i18n.js"></script>
+<script src="hi.js"></script>
 <script src="data.js"></script>
 <script src="store.js"></script>
 <script src="home.js"></script>

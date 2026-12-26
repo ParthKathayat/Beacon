@@ -4,3 +4,4 @@ __pycache__/
 *.pkl
 ved*/
 .DS_Store
+photos/

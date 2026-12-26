@@ -17,10 +17,14 @@ async def main():
             # website
             await g.evaluate("pull.value=100;pull.dispatchEvent(new Event('input'))");await g.wait_for_timeout(1500);ok('hero opens',await g.get_attribute('.hero','data-open')=='1');await g.screenshot(path=f'/tmp/f_{n}_apart.png')
             await g.click('#pull-l');await g.wait_for_timeout(2600);ok('hero closes by label',await g.get_attribute('.hero','data-open')=='0')
-            await g.evaluate("trip.value=20;trip.dispatchEvent(new Event('input'))");ok('trip 20 hides flag',await g.is_hidden('#flag'));await g.click('#play');await g.wait_for_timeout(3000);ok('play passes 24',await g.is_visible('#flag'));await g.click('#play')
+            await g.evaluate("trip.value=30;trip.dispatchEvent(new Event('input'))");ok('trip 30 hides flag',await g.is_hidden('#flag'));await g.click('#play');await g.wait_for_timeout(3000);ok('play passes 45',await g.is_visible('#flag'));await g.click('#play')
             await g.click('#replies button:has-text("What is")');await g.wait_for_timeout(500);await g.click('#replies button:has-text("Hold a slot")');await g.wait_for_timeout(500);await g.click('#replies button:has-text("Saturday")');await g.wait_for_timeout(500);ok('chat holds slot','Saturday, 10:00' in await T('#thread'))
+            await g.click('#hc-b button');await g.wait_for_timeout(1300);await g.click('#hc-b button:has-text("okay")');ok('site crash okay','Nothing' in await T('#hc-m'));await g.click('#hc-b button');await g.click('#hc-b button:has-text("answer")');ok('site crash sent','call 112' in await T('#hc-m'))
             await g.click('#plates button >> nth=3');ok('plate swap','DL 3C' in await T('#big'))
             await g.evaluate("document.querySelector('#cabs-n').value=300;document.querySelector('#cabs-n').dispatchEvent(new Event('input'))");ok('price 300 '+await T('#total'),(await g.evaluate("total.getBoundingClientRect().right<=innerWidth")))
+            await g.click('#drv-c button >> nth=2');await g.click('#drv-sel');ok('screen okay','Nobody else' in await T('#drv'));await g.click('#drv-next');ok('screen steps','All good' in await T('#drv'))
+            for k,t in(('screen','21,60,000'),('pro','26,09,700'),('lite','18,00,000')):
+                await g.click(f'#kits label:has([value={k}])');ok('kit '+k+' '+await T('#total'),t in await T('#total') and await g.evaluate("total.getBoundingClientRect().right<=innerWidth"))
             await g.evaluate("scrollTo(0,0)");await g.click('.nav .btn');await g.wait_for_timeout(500);ok('open app',await g.is_visible('.rows'))
             # fleet
             ok('fleet 3 need','Three' in await T('h1 >> visible=true'))
@@ -37,6 +41,7 @@ async def main():
             await g.evaluate("S.cur='RJ 15 AB 1234';save()")
             # cab
             await go('cab');await g.click(K('engine'));await g.wait_for_timeout(9000);sp=await T('#lv-v strong');ok('engine runs '+sp+' '+await T('#lv-temp strong'),sp!='0 km/h');await g.screenshot(path=f'/tmp/f_{n}_cab.png');await g.click(K('engine'))
+            ok('driver screen shown',await g.is_visible('.kitrow .ds'));await g.evaluate("document.querySelector('#kit-lite').closest('label').scrollIntoView({block:'center',behavior:'instant'})");await g.click('.kitrow label:has(#kit-lite)');ok('kit lite','No screen' in await T('.kitrow') and '1,200 more' in await T('.kitrow'));await go('claims');await g.click(K('file','crash'));ok('lite has no road view',await g.locator('#cm-clip').count()==0);await g.click('.close-x');await go('cab');await g.evaluate("document.querySelector('#kit-pro').closest('label').scrollIntoView({block:'center',behavior:'instant'})");await g.click('.kitrow label:has(#kit-pro)')
             await g.click(K('replaced','Air filter'));ok('replaced','15,000 km left' in await T('.wear'));await g.click(K('addservice'));await g.click('dialog [type=submit]');ok('service error',await T('#e-sv-w')!='');await g.fill('#sv-w','<b>Pads</b>');await g.click('dialog [type=submit]');ok('service escaped','<b>Pads</b>' in await T('.log'))
             await g.click(K('paper','4'));ok('paper','Pollution' in await T('dialog'));await g.click('dialog '+K('remind'));ok('remind','Reminder' in await toast())
             # diagnosis
@@ -58,6 +63,11 @@ async def main():
             await g.click(K('dispute'));await g.click('dialog [type=submit]');ok('dispute needs reason',await T('#e-ds')!='');await g.click(K('reason')+' >> nth=0');await g.click('dialog [type=submit]');ok('disputed','Disputed' in await T('.decided'))
             await go('claims');ok('owner sees reason','speed doesn' in await T('.mine'));await g.click(K('answer'));await g.fill('#rp','Photos attached.');await g.click('dialog [type=submit]');ok('answered','Being reviewed' in await T('.mine'))
             await go('insurer-claims');cid=await g.evaluate("S.claims[0].id");await g.select_option('#claim-pick',cid);await g.click(K('approve'));await g.click(K('paid'));ok('paid','Paid' in await T('.decided'))
+            # crash
+            await go('claims');await g.click(K('crash'));ok('manager told first','Checking with Ramesh' in await g.evaluate("S.alerts[0].text"));await g.wait_for_timeout(2300);ok('countdown runs',int(await T('#cr-n'))<15);await g.screenshot(path=f'/tmp/f_{n}_crash.png');await g.click('.close-x');ok('closing sends nothing: '+await toast(),await g.evaluate("S.crashes.length")==0)
+            await g.click(K('crash'));await g.click(K('crashok'));ok('okay stops it','No one else' in await T('#dlg-t'));await g.click('dialog .btns .btn')
+            await g.click(K('crash'));await g.wait_for_selector('.sent',timeout=17500);ok('no answer sends it','112' in await T('.sent') and 'Sunita' in await T('#dlg-t'));await g.screenshot(path=f'/tmp/f_{n}_sent.png');await g.click('dialog '+K('close')+' >> nth=1');ok('crash saved','Sunita messaged' in await T('.clips'))
+            await g.click(K('addhelp'));await g.click('dialog [type=submit]');ok('contact errors',await g.locator('dialog .err:not(:empty)').count()==2);await g.fill('#hp-n','<i>Mohan</i>');await g.fill('#hp-p','+91 90000 00000');await g.click('dialog [type=submit]');ok('contact added','<i>Mohan</i>' in await T('.help-list'));await g.click(K('unhelp','1'));await g.click(K('unhelp','0'));ok('none left','No emergency contact' in await T('.help-list'));await g.click(K('crash'));await g.click(K('crashgo'));ok('no contact says so','Nobody but you' in await T('#dlg-t'));await g.click('dialog '+K('close')+' >> nth=1')
             # sharing
             await go('sharing');await g.click('form.ask [type=submit]');ok('share: '+await toast(),'Sharing until' in await toast());await go('customers');await g.fill('#find','swift');ok('insurer sees score','Not shared' not in await T('tbody tr >> nth=0'));await g.click(K('peek'));ok('trips hidden','Not shared' in await T('dialog'));await g.click('.close-x');await g.fill('#find','');await g.click(K('risk','High'));ok('risk filter',await g.locator('tbody tr').count()>=1);await g.click(K('risk','all'))
             await go('sharing');await g.click(K('revoke')+' >> nth=0');await go('customers');ok('revoked hides it',(await T('tbody')).count('Not shared')>8)

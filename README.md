@@ -1,6 +1,8 @@
+<img src="brand/app-icon.svg" width="88" alt="Beacon logo">
+
 # Beacon
 
-Website and working demo app for Beacon, a plug-in device that reads a taxi's engine on every trip and tells the fleet owner what to fix. By Team TART, BITS Pilani.
+Website and working demo app for Beacon, a plug-in device that reads a taxi's engine on every trip and tells the fleet owner what to fix. The site and the app run in English and Hindi. By Team TART, BITS Pilani.
 
 Design: [Figma](https://www.figma.com/design/M7WVf5H01hjxrC5Y5djuJ8)
 
@@ -23,31 +25,55 @@ Then visit http://localhost:8000. To put it online, point Vercel, Netlify or Git
 |---|---|
 | `site/` | The website and the app. Plain HTML, CSS and JavaScript |
 | `3d/` | The taxi model (`taxi.glb`) and the Blender scripts that built and rendered it |
-| `fault-rule/` | The fault rule and how it was checked on real cars |
+| `model/` | The fault model: a rule that raises the alert and machine learning that names the cause. Has its own README with the test results |
+| `brand/` | The logo as SVG and PNG |
+| `fault-rule/` | The first version of the rule, kept for reference |
 | `tests/` | A run through every button, on desktop and phone sizes |
 
 Inside `site/`:
 
 | File | Job |
 |---|---|
-| `home.js` | The website: hero slider, 52 trips, chat, plates, price |
+| `home.js` | The website: hero slider, one car's 116 trips, chat, driver screen, plates, crash countdown, test results, price |
 | `app.js` | The app: owner pages and insurer pages |
 | `store.js` | The shared record both sides read and change, saved in the browser |
-| `data.js` | Real trip data at the top, sample data below it |
+| `data.js` | Real trip data and test results at the top, sample data below |
+| `i18n.js` | The language slider. Swaps English for Hindi as text appears |
+| `hi.js` | Every Hindi translation. Edit the right-hand side to change one |
 | `car3d.js` | The live 3D taxi |
 | `taxi-model.js` | `3d/taxi.glb` as text, so it loads anywhere the page does |
 
 ## What is real and what is a sample
 
-**Real:** the 52-trip chart and the 151-car chart. They come from the [Vehicle Energy Dataset](https://github.com/gsoh/VED) (petrol cars in Ann Arbor, US, 2017 to 2018).
+**Real:** the 116-trip chart and the 151-car chart. They come from the [Vehicle Energy Dataset](https://github.com/gsoh/VED) (petrol and hybrid cars in Ann Arbor, US, 2017 to 2018).
 
-**Sample or simulated:** the fleet, drivers, live readings, faults, trips in the app, crashes, customers, claims and prices. No real device, garage, WhatsApp message or insurer is connected.
+**Real cars, simulated faults:** the "we hid faults in them" results. See `model/README.md`.
 
-## The fault rule
+**Sample or simulated:** the fleet, drivers, emergency contacts, live readings, faults, trips in the app, crashes and their messages, customers, claims and prices. No real device, garage, WhatsApp message or insurer is connected.
 
-A car is flagged when the median of its long-term fuel trim over the last 10 trips goes past 10% either way. On 151 usable cars (14,450 trips) it flagged 14. No garage has confirmed those faults and no Indian cabs have been tested. An earlier version, which compared each car with its own start, also raised false alarms on 18 of 112 stable cars.
+## Kits and prices
 
-This is a fixed rule, not machine learning.
+| Kit | Price | What's in it |
+|---|---|---|
+| Lite | ₹3,000 | The plug: early warnings, the fleet board, crash messages |
+| Lite with screen | ₹4,200 | The same plug and a driver screen (₹1,200 add-on) |
+| Pro | ₹5,699 | The plug, one screen for engine alerts and the dashcam, video proof for claims |
+
+Each cab then costs ₹250 a month. Prices live in `KITS` and `FEE` in `site/data.js`, and the website and app both read them from there. The hardware is at concept stage.
+
+## Crash messages
+
+Every kit, including Lite, is meant to do this. A hard hit followed by a stop counts as a possible crash. The fleet manager is told straight away and the driver is asked if they're okay, on their screen if the cab has one or on their phone. With no answer in 15 seconds, the cab's emergency contacts are messaged with the time and place, without anyone pressing a button. Change the wait with `WAIT` in `site/data.js`.
+
+This is a simulation of the plan. The sensor isn't built, the way it tells a crash from a pothole hasn't been tested, and a badly damaged plug or no phone signal could stop a message going out.
+
+## The fault model
+
+Each cab is compared with its own normal, learned over its first 25 trips. On 151 real cars (15,558 trips) it raised 11 alerts, about one for every 1,000 trips. No garage checked those cars, so all 11 are counted as false alarms. With simulated faults added, it caught 86% of 3 mm air leaks and every 4 mm one within ten trips. No Indian cabs have been tested.
+
+A plain rule raises the alert. Machine learning names the cause. The full results and limits are in `model/README.md`.
+
+The app does **not** run this model. Its faults are sample data, so the "break something" buttons work without a car.
 
 ## Tests
 
@@ -68,5 +94,5 @@ The scripts need Blender's `bpy` package and five models in `3d/models/`, which 
 
 - Car: "Hot Hatchback" by [vinish.dev](https://vinish.dev), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Recoloured, made right-hand drive, split into parts and given new number plates.
 - Engine, battery, air filter and exhaust: [grab3d](https://grab3d.com), CC0.
-- Fonts: Barlow and Barlow Condensed, and Anek Latin for the rupee sign, all under the SIL Open Font License.
+- Fonts: Barlow and Barlow Condensed, Anek Latin for the rupee sign and Anek Devanagari for Hindi, all under the SIL Open Font License.
 - [three.js](https://threejs.org), MIT.
