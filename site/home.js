@@ -11,6 +11,9 @@ addEventListener('car:module',()=>{if(stageNow)window.Car.mount(stageNow.el,stag
 const driverScreen=(st,head,line,band)=>`<div class="ds-s ds-${st}"><small>Vehicle status</small><b>${head}</b><p>${line}</p><i>${band}</i></div>`;
 
 {
+/* the header stays on screen, with a thin line under it once the page has moved */
+{const n=$('.nav'),f=()=>n.classList.toggle('stuck',scrollY>8);addEventListener('scroll',f,{passive:true});f();}
+
 /* hero */
 const hero=$('.hero'),pull=$('#pull'),lab=$('#pull-l');
 let k=0,auto=0;
