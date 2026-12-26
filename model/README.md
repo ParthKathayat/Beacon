@@ -71,6 +71,14 @@ Cause named, 10 trips after the alert (right / not sure / wrong):
     python3 test.py
     python3 test_etios.py <carOBD folder>
 
+## In the browser
+
+`export_js.py` writes the trained model to `site/model-data.js` for the website's demo:
+
+    python3 export_js.py 530 108
+
+The two numbers are the VED car to show and the trip to stop at. Run it from the folder that holds `trips.pkl`.
+
 ## Data
 
 - **VED** (Vehicle Energy Dataset, Ann Arbor, Apache 2.0): the 151 cars and `car478.csv`.

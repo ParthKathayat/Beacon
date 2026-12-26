@@ -38,6 +38,8 @@ Inside `site/`:
 | `app.js` | The app: owner pages and insurer pages |
 | `store.js` | The shared record both sides read and change, saved in the browser |
 | `data.js` | Real trip data and test results at the top, sample data below |
+| `model.js` | The model demo and the "How we built it" section |
+| `model-data.js` | The trained model, one real car to try it on, and 15,558 real trips for the picture. Written by `model/export_js.py` |
 | `i18n.js` | The language slider. Swaps English for Hindi as text appears |
 | `hi.js` | Every Hindi translation. Edit the right-hand side to change one |
 | `car3d.js` | The live 3D taxi |
@@ -72,6 +74,8 @@ This is a simulation of the plan. The sensor isn't built, the way it tells a cra
 Each cab is compared with its own normal, learned over its first 25 trips. On 151 real cars (15,558 trips) it raised 11 alerts, about one for every 1,000 trips. No garage checked those cars, so all 11 are counted as false alarms. With simulated faults added, it caught 86% of 3 mm air leaks and every 4 mm one within ten trips. No Indian cabs have been tested.
 
 A plain rule raises the alert. Machine learning names the cause. The full results and limits are in `model/README.md`.
+
+The website runs the trained model in the browser, in the "Now you break the car" section. `model/export_js.py` writes it to `site/model-data.js`, and `site/model.js` uses it. On 600 test cases it gave the same answers as the Python version.
 
 The app does **not** run this model. Its faults are sample data, so the "break something" buttons work without a car.
 

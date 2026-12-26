@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Beacon for taxi fleets</title>
-<meta name="claude:search" content="Website and working demo app for Beacon, a plug-in device that spots engine faults in taxis and messages the fleet owner. Visitors pull a 3D black and yellow taxi apart, switch every word between Hindi and English, drive through 116 real trips, see which hidden faults it caught and price their fleet, then open an app with fleet, diagnosis, trips, claims and data sharing, plus an insurer side with customers, requests, claims and pricing. Black, yellow and warm paper, giant condensed type.">
+<meta name="claude:search" content="Website and working demo app for Beacon, a plug-in device that spots engine faults in taxis and messages the fleet owner. Visitors pull a 3D black and yellow taxi apart, switch every word between Hindi and English, drive through 116 real trips, see which hidden faults it caught, break a car by dragging four bars while the real machine learning model names the fault, see how that model was made and price their fleet, then open an app with fleet, diagnosis, trips, claims and data sharing, plus an insurer side with customers, requests, claims and pricing. Black, yellow and warm paper, giant condensed type.">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="theme-color" content="#151515">
@@ -17,7 +17,7 @@
 <div id="home">
 <header class="nav">
   <a class="brand" href="#top"><img src="img/logo.svg" width="38" height="38" alt="">Beacon</a>
-  <nav aria-label="Main"><a href="#drive">How it works</a><a href="#cabs">Your fleet</a><a href="#proof">Proof</a><a href="#price">Price</a><a href="#team">Team</a></nav>
+  <nav aria-label="Main"><a href="#drive">How it works</a><a href="#cabs">Your fleet</a><a href="#proof">Proof</a><a href="#model">ML model</a><a href="#price">Price</a><a href="#team">Team</a></nav>
   <button class="lang" data-lang role="switch"></button>
   <a class="btn y" href="#fleet">Open the app</a>
 </header>
@@ -80,6 +80,30 @@
   <div class="cols"><div><h3>Did it name the right cause?</h3><ul class="why" id="ts-w"></ul></div><p>These faults are simulated. We copied their shape from a test engine with real leaks and added them to real trips, in cars Beacon had never seen. A simple rule raises the alert. Machine learning then works out the cause, ten trips later.</p></div>
 </section>
 
+<!-- The model: try it -->
+<section class="model" id="model" data-st="al">
+  <h2>Now you break the&nbsp;car.</h2>
+  <p class="lead">Drag the four bars. Each one is how much extra fuel the engine adds at that kind of driving. Our trained model reads the shape and names the fault.</p>
+  <div class="chips" id="md-k" role="group" aria-label="Start from a fault"></div>
+  <div class="md">
+    <div class="md-l"><div class="md-bars" id="md-bars"></div><div class="md-x" id="md-x"></div></div>
+    <div class="md-r" aria-live="polite"><div><h3>Is this normal for the car?</h3><p class="big-s" id="md-n">Loading the model.</p></div><div><h3>What does the shape say?</h3><p class="md-v" id="md-v"></p><p class="md-w" id="md-w"></p></div><ul class="md-q" id="md-q" aria-label="How sure the model is of each cause"></ul></div>
+  </div>
+  <p class="src">This is the real model, running in your browser. The car is real too: car 530 in the Vehicle Energy Dataset, over 25 trips. The faults are yours. The pale band is what’s normal for it.</p>
+</section>
+
+<!-- The model: how it was made -->
+<section class="made" id="made">
+  <h2>How we built&nbsp;it.</h2>
+  <div class="mk wide"><div><h3>We started with 15,558 ordinary trips.</h3><p>They come from 151 real cars in the US. Each line is one car, and each dot is one trip. The brighter the dot, the harder that engine was correcting its fuel. Some cars are bright on every trip and others never are, so one limit can’t suit them all. That’s why we compare each car with itself.</p></div><canvas id="mk-map" role="img" aria-label="A map of 15,558 trips by 151 cars. Most dots are dim and some rows are bright all the way along."></canvas></div>
+  <div class="mk"><div><h3>We learned what broken looks like.</h3><p>Nobody labels faults in everyday driving. So we used readings from a test engine at Linköping University in Sweden, which was run with real holes in its air pipe. A leak adds a lot of fuel at idle and very little when the engine works hard. A wrong sensor adds about the same everywhere.</p></div><div id="mk-eng"></div></div>
+  <div class="mk"><div><h3>We hid those shapes in the real trips.</h3><p>That gave us 28,343 practice examples. Some are healthy. The rest have holes and sensor errors of many sizes, some sudden and some growing slowly.</p></div><ul class="mk-ex" id="mk-ex"></ul></div>
+  <div class="mk"><div><h3>It learned by asking yes or no questions.</h3><p>The model is 1,200 small sets of questions, built over 300 rounds. Each round corrects mistakes left by the rounds before. This is part of its first set for air leaks, answered for the car you just broke.</p></div><ul class="mk-tree" id="mk-tree"></ul></div>
+  <div class="mk"><div><h3>We tested it on cars it had never seen.</h3><p>We split the 151 cars into five groups. The model trained on four groups and was tested on the fifth, five times over. Otherwise it could score well just by remembering the cars.</p></div><div><div class="mk-cv" id="mk-cv" aria-hidden="true"></div><p class="note mk-key"><span>Trained on</span><span>Tested on</span></p></div></div>
+  <div class="mk"><div><h3>We let a simple rule beat it.</h3><p>We wanted machine learning to raise the alert too. A simple rule caught almost as many faults, so the rule kept that job. Machine learning names the cause, because that’s where it was clearly better.</p></div><div class="mk-vs"><p>Air leaks named correctly</p><div style="--v:.85"><b>85%</b><span>Machine learning</span></div><div style="--v:.66" class="o"><b>66%</b><span>Our simple rule</span></div></div></div>
+  <div class="mk"><div><h3>It still has to prove itself in India.</h3></div><p class="mk-end">The faults in our tests were simulated and the cars were American. Next, we want to run it in 100 Indian cabs and match every alert with a garage bill.</p></div>
+</section>
+
 <!-- Price -->
 <section class="price" id="price" data-kit="lite">
   <h2>What would it cost&nbsp;you?</h2>
@@ -115,6 +139,7 @@
 <script src="data.js"></script>
 <script src="store.js"></script>
 <script src="home.js"></script>
+<script src="model.js"></script>
 <script src="app.js"></script>
 <script type="module" src="car3d.js"></script>
 </body>

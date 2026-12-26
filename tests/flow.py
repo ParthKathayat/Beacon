@@ -25,6 +25,10 @@ async def main():
             await g.click('#drv-c button >> nth=2');await g.click('#drv-sel');ok('screen okay','Nobody else' in await T('#drv'));await g.click('#drv-next');ok('screen steps','All good' in await T('#drv'))
             for k,t in(('screen','21,60,000'),('pro','26,09,700'),('lite','18,00,000')):
                 await g.click(f'#kits label:has([value={k}])');ok('kit '+k+' '+await T('#total'),t in await T('#total') and await g.evaluate("total.getBoundingClientRect().right<=innerWidth"))
+            await g.evaluate("document.querySelector('#model').scrollIntoView()");await g.wait_for_selector('#model.ready')
+            for k,t in(('low','Air sensor reads low'),('high','Air sensor reads high'),('weak','Not sure'),('none','Nothing to report'),('leak','Air leak')):
+                await g.click(f'#md-k [data-k={k}]');ok('model '+k,t in await T('#md-v'))
+            await g.focus('.md-c input');await g.keyboard.press('ArrowUp');ok('model bar moves','+22%' in await T('.md-c'))
             await g.evaluate("scrollTo(0,0)");await g.click('.nav .btn');await g.wait_for_timeout(500);ok('open app',await g.is_visible('.rows'))
             # fleet
             ok('fleet 3 need','Three' in await T('h1 >> visible=true'))
