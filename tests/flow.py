@@ -17,6 +17,8 @@ async def main():
             # website
             await g.evaluate("pull.value=100;pull.dispatchEvent(new Event('input'))");await g.wait_for_timeout(1500);ok('hero opens',await g.get_attribute('.hero','data-open')=='1');await g.screenshot(path=f'/tmp/f_{n}_apart.png')
             await g.click('#pull-l');await g.wait_for_timeout(2600);ok('hero closes by label',await g.get_attribute('.hero','data-open')=='0')
+            for k,pl in(('small','DL 1Z C 7306'),('suv','DL 3C AB 5678'),('luxury','HR 38 X 9054'),('taxi','RJ 15 AB 1234')):
+                await g.click(f'.cars [data-car={k}]');await g.wait_for_function(f"Car.model==='{k}'",timeout=60000);ok('car '+k,await g.get_attribute(f'.cars [data-car={k}]','aria-pressed')=='true' and await g.locator('.cars [aria-pressed=true]').count()==1)
             await g.evaluate("trip.value=30;trip.dispatchEvent(new Event('input'))");ok('trip 30 hides flag',await g.is_hidden('#flag'));await g.click('#play');await g.wait_for_timeout(3000);ok('play passes 45',await g.is_visible('#flag'));await g.click('#play')
             await g.click('#replies button:has-text("What is")');await g.wait_for_timeout(500);await g.click('#replies button:has-text("Hold a slot")');await g.wait_for_timeout(500);await g.click('#replies button:has-text("Saturday")');await g.wait_for_timeout(500);ok('chat holds slot','Saturday, 10:00' in await T('#thread'))
             await g.click('#hc-b button');await g.wait_for_timeout(1300);await g.click('#hc-b button:has-text("okay")');ok('site crash okay','Nothing' in await T('#hc-m'));await g.click('#hc-b button');await g.click('#hc-b button:has-text("answer")');ok('site crash sent','call 112' in await T('#hc-m'))
@@ -37,7 +39,8 @@ async def main():
             await g.click('.rows '+K('check','RJ 15 AB 1234'));await g.click('dialog [type=submit]');ok('check: '+await toast(),'Two cabs' in await T('#view h1') and '3 right' in await T('.foot'))
             # add a cab
             await g.click(K('addcab'));await g.click('dialog [type=submit]');ok('add errors',await g.locator('dialog .err:not(:empty)').count()==5)
-            for k,v in(('id','rj 14 tx 0042'),('car','Tigor'),('year','2023'),('driver','Meera'),('odo','24000')):await g.fill('#ad-'+k,v)
+            for k,v in(('id','rj 14 tx 0042'),('car','Tigor'),('year','2023'),('driver','Meera'),('odo','24000')):await g.fill('#ad-'+k,v);ok('car name picks shape',await g.input_value('#ad-shape')=='taxi') if k=='car' else 0
+            await g.fill('#ad-car','Ertiga');ok('Ertiga is an SUV',await g.input_value('#ad-shape')=='suv');await g.fill('#ad-car','Tigor')
             await g.click('dialog [type=submit]');await g.click(K('addcode'));await g.click('dialog [type=submit]');await g.wait_for_selector(K('addend'),timeout=8000);await g.click(K('addend'));ok('cab added',await g.locator('.rows li').count()==7)
             await go('trips');ok('new cab has no trips','No trips yet' in await T('#view'))
             await go('claims');await go('cab');await g.click(K('remove'));await g.wait_for_timeout(300);ok('removed',await g.locator('.rows li').count()==6);await g.click('#toast button');ok('undo',await g.locator('.rows li').count()==7)

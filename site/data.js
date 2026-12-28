@@ -35,7 +35,11 @@ const CABS=[
  {id:'DL 1Z C 7306',car:'WagonR',year:2020,driver:'Imran',odo:79900,fault:'service',kml:19.4,skill:.88,fuel:77},
  {id:'DL 3C AB 5678',car:'Innova',year:2021,driver:'Harpreet',odo:32100,fault:'',kml:12.4,skill:.93,fuel:91},
  {id:'UP 16 DT 2290',car:'Ertiga',year:2023,driver:'Dinesh',odo:27460,fault:'',kml:16.9,skill:.58,fuel:55},
- {id:'HR 38 X 9054',car:'Aura',year:2022,driver:'Vikas',odo:39015,fault:'',kml:18.1,skill:.85,fuel:62}];
+ {id:'HR 38 X 9054',car:'Camry',year:2022,driver:'Vikas',odo:39015,fault:'',kml:16.1,skill:.85,fuel:62}];
+// Which 3D car stands in for each cab. Guessed from the name unless someone has chosen.
+const SHAPES={taxi:'Taxi',small:'Small car',suv:'SUV',luxury:'Luxury'};
+const guessShape=n=>/innova|ertiga|creta|xuv|scorpio|fortuner|brezza|nexon|venue|seltos|carens|bolero|harrier|safari|punch|suv/i.test(n)?'suv':/camry|merc|benz|audi|bmw|lexus|volvo|jaguar|superb|s-?class|e-?class|luxury/i.test(n)?'luxury':/wagon|alto|i10|kwid|celerio|s-?presso|tiago|baleno|ignis|santro|eon/i.test(n)?'small':'taxi';
+const shapeOf=c=>SHAPES[c.shape]?c.shape:guessShape(c.car||'');
 // Sample places and emergency contacts. The numbers are masked because they aren't real people.
 const PLACES={'RJ 15 AB 1234':'Kotputli on NH 48','HR 55 T 4821':'IFFCO Chowk, Gurugram','DL 1Z C 7306':'Dhaula Kuan, Delhi','DL 3C AB 5678':'Kashmere Gate, Delhi','UP 16 DT 2290':'Sector 62, Noida','HR 38 X 9054':'Badarpur, Faridabad'};
 const HELP={'RJ 15 AB 1234':[{n:'Sunita',r:'Wife',p:'98••• ••417'}],'HR 55 T 4821':[{n:'Kavita',r:'Wife',p:'99••• ••052'}],'DL 1Z C 7306':[{n:'Salma',r:'Mother',p:'97••• ••338'}],'DL 3C AB 5678':[{n:'Gurpreet',r:'Brother',p:'98••• ••906'}],'UP 16 DT 2290':[{n:'Rekha',r:'Wife',p:'95••• ••271'}],'HR 38 X 9054':[{n:'Anil',r:'Brother',p:'96••• ••640'}]};

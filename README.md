@@ -17,7 +17,7 @@ cd site
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000. To put it online, point Vercel, Netlify or GitHub Pages at `site`. Three.js loads from jsDelivr, so the live 3D taxi needs an internet connection. Without it, still pictures take its place and everything else works.
+Then visit http://localhost:8000. To put it online, point Vercel, Netlify or GitHub Pages at `site`. Three.js loads from jsDelivr, so the live 3D cars need an internet connection. Without it, still pictures take their place and everything else works.
 
 ## What's here
 
@@ -25,6 +25,7 @@ Then visit http://localhost:8000. To put it online, point Vercel, Netlify or Git
 |---|---|
 | `site/` | The website and the app. Plain HTML, CSS and JavaScript |
 | `3d/` | The taxi model (`taxi.glb`) and the Blender scripts that built and rendered it |
+| `3d/cars/` | The small car, the SUV and the luxury car: Blender files and the scripts that build them |
 | `model/` | The fault model: a rule that raises the alert and machine learning that names the cause. Has its own README with the test results |
 | `brand/` | The logo as SVG and PNG |
 | `fault-rule/` | The first version of the rule, kept for reference |
@@ -42,8 +43,9 @@ Inside `site/`:
 | `model-data.js` | The trained model, one real car to try it on, and 15,558 real trips for the picture. Written by `model/export_js.py` |
 | `i18n.js` | The language slider. Swaps English for Hindi as text appears |
 | `hi.js` | Every Hindi translation. Edit the right-hand side to change one |
-| `car3d.js` | The live 3D taxi |
+| `car3d.js` | The live 3D cars |
 | `taxi-model.js` | `3d/taxi.glb` as text, so it loads anywhere the page does |
+| `small-model.js`, `suv-model.js`, `luxury-model.js` | The other three cars, loaded only when someone picks one |
 
 ## What is real and what is a sample
 
@@ -89,6 +91,16 @@ python3 tests/flow.py
 ```
 
 It uses Chrome at `/usr/bin/google-chrome`; change the path in `tests/flow.py` if yours is elsewhere.
+
+## The other three cars
+
+`3d/cars/build.py` draws the bodies from scratch and takes the engine, battery, seats and running gear from `3d/taxi.glb`, moved to fit each car. Every part keeps the same name as on the taxi, so the site can pull any car apart, see through it and light up a fault.
+
+```
+blender --background --python 3d/cars/build.py -- suv small luxury
+```
+
+It saves a `.blend` file for each car, and `.glb` files and pictures in `3d/cars/out/`. Before one goes on the site, shrink it with `gltf-transform` (prune, weld, simplify at 0.0003, quantize) and save it as text in `site/<name>-model.js`. Its wheel size and number plate positions are in `out/<name>.json`, and go in `MODELS` at the top of `site/car3d.js`.
 
 ## Rebuilding the taxi
 

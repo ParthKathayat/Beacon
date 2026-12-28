@@ -5,3 +5,6 @@ __pycache__/
 ved*/
 .DS_Store
 photos/
+3d/cars/out/
+3d/cars/build.log
+*.blend1

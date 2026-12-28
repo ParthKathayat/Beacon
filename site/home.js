@@ -20,7 +20,11 @@ let k=0,auto=0;
 function setPull(v,live){k=v;pull.value=v*100;const open=v>.5;hero.dataset.open=open?1:0;hero.style.setProperty('--k',v);pull.style.setProperty('--f',v*100+'%');lab.textContent=open?'Push it back together':'Pull the cab apart';pull.setAttribute('aria-valuetext',v<.05?'Whole':v>.95?'In pieces':Math.round(v*100)+' percent apart');$('#h-shut').setAttribute('aria-hidden',open);$('#h-open').setAttribute('aria-hidden',!open);carSet({k:v,live,faults:v>.3?['hose']:[]});}
 pull.oninput=()=>{cancelAnimationFrame(auto);setPull(pull.value/100,true);};
 lab.onclick=e=>{e.preventDefault();const to=k>.5?0:1,from=k,t0=performance.now();cancelAnimationFrame(auto);if(calm.matches)return setPull(to);const go=t=>{const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,4);setPull(from+(to-from)*e,true);if(p<1)auto=requestAnimationFrame(go);};auto=requestAnimationFrame(go);};
-window.heroCar=()=>{stage($('#hero-car'),{view:'hero',k,g:0,faults:k>.3?['hose']:[],plate:'RJ 15 AB 1234',sel:'',run:0,drag:innerWidth>820});};
+const HERO={taxi:'RJ 15 AB 1234',small:'DL 1Z C 7306',suv:'DL 3C AB 5678',luxury:'HR 38 X 9054'};let shape='taxi';
+const marks=()=>$$('.cars button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.car===shape));
+$$('.cars button').forEach(b=>{b.onpointerenter=b.onfocus=()=>window.Car?.fetch(b.dataset.car);b.onclick=()=>{shape=b.dataset.car;marks();carSet({model:shape,plate:HERO[shape]});};});
+addEventListener('car:model',()=>{if(stageNow?.el.id==='hero-car'&&window.Car.model!==shape){shape=window.Car.model;marks();}});
+window.heroCar=()=>{stage($('#hero-car'),{view:'hero',model:shape,k,g:0,faults:k>.3?['hose']:[],plate:HERO[shape],sel:'',run:0,drag:innerWidth>820});};
 setPull(0);
 
 /* one real car's trips: the taxi is the slider */
