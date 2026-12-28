@@ -40,7 +40,7 @@ const CABS=[
 const PLACES={'RJ 15 AB 1234':'Kotputli on NH 48','HR 55 T 4821':'IFFCO Chowk, Gurugram','DL 1Z C 7306':'Dhaula Kuan, Delhi','DL 3C AB 5678':'Kashmere Gate, Delhi','UP 16 DT 2290':'Sector 62, Noida','HR 38 X 9054':'Badarpur, Faridabad'};
 const HELP={'RJ 15 AB 1234':[{n:'Sunita',r:'Wife',p:'98••• ••417'}],'HR 55 T 4821':[{n:'Kavita',r:'Wife',p:'99••• ••052'}],'DL 1Z C 7306':[{n:'Salma',r:'Mother',p:'97••• ••338'}],'DL 3C AB 5678':[{n:'Gurpreet',r:'Brother',p:'98••• ••906'}],'UP 16 DT 2290':[{n:'Rekha',r:'Wife',p:'95••• ••271'}],'HR 38 X 9054':[{n:'Anil',r:'Brother',p:'96••• ••640'}]};
 // What can be bought. The monthly fee is the same for all three.
-const FEE=250,KITS={lite:{n:'Lite',p:3000,d:'The plug. Early warnings, the fleet board and crash messages.'},screen:{n:'Lite with screen',p:4200,d:'The same plug, and a screen so the driver sees every alert.'},pro:{n:'Pro',p:5699,d:'The plug, the screen and a dashcam, with video proof for claims.'}};
+const FEE=250,OWN={p:7499,y:999},KITS={lite:{n:'Plug',p:3000,d:'Early warnings, the fleet board and crash messages.'},screen:{n:'Plug with screen',p:4200,d:'The same plug, and a screen so the driver sees every alert.'},pro:{n:'Pro',p:5999,d:'Everything included: the plug, a dashcam, one shared screen, crash messages and video proof for claims.'}};
 const KIT0={'RJ 15 AB 1234':'pro','HR 55 T 4821':'screen','HR 38 X 9054':'screen'}; // sample cabs with more than the plug
 const WAIT=15; // seconds the driver has to say they're okay
 const ROUTES=[['Pilani to Jaipur',210],['Jaipur to Delhi',268],['Delhi to Pilani',223],['Airport run, Delhi',41],['Gurugram to Noida',52],['Jaipur city',34],['Delhi to Agra',233],['Noida city',28],['Pilani to Jhunjhunu',48],['Delhi to Rohtak',74]];

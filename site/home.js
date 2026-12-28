@@ -92,9 +92,7 @@ const paint=()=>{const t=TESTS[k],i=at[k];kinds.innerHTML=Object.entries(TESTS).
 kinds.onclick=e=>{const b=e.target.closest('button');if(b){k=b.dataset.k;paint();$(`#ts-k [data-k="${k}"]`).focus({preventScroll:true});}};size.oninput=()=>{at[k]=+size.value;paint();};paint();}
 
 /* price */
-let kit='lite';const kits=$('#kits');kits.innerHTML+=Object.entries(KITS).map(([k,v])=>`<label><input type="radio" name="kit" value="${k}"${k===kit?' checked':''}><span><b>${v.n}</b><strong>${inr(v.p)}</strong><small>${v.d}</small></span></label>`).join('');
-kits.onchange=e=>{kit=e.target.value;$('.price').dataset.kit=kit;price();};
-const n=$('#cabs-n');function price(){const c=+n.value,t=c*(KITS[kit].p+FEE*12),b=Math.ceil(t/15000);$('#n-out').textContent=c;n.style.setProperty('--f',(c-1)/299*100+'%');$('#total').textContent=inr(t);$('#pays').textContent=`It pays for itself if it prevents ${b} breakdown${b>1?'s':''} across ${c>1?`those ${c} cabs`:'that cab'}. We estimate ₹15,000 for each one.`;}n.oninput=price;price();
+{const kit=v=>`<b>${v.n}</b><strong>${inr(v.p)}</strong><small>${v.d}</small>`;$('#pro').innerHTML=kit(KITS.pro);$('#kits').innerHTML=[KITS.lite,KITS.screen].map(v=>`<li>${kit(v)}</li>`).join('');$('#own').textContent=`Pro is ${inr(OWN.p)} from a partner garage, with the first year of service. After that it’s ${inr(OWN.y)} a year.`;}$('#fee').textContent=inr(FEE);
 
 $('#team-list').innerHTML=TEAM.map(([t,f])=>`<li><img src="img/${f}.jpg" alt="" loading="lazy" width="640" height="640"><span>${t}</span></li>`).join('');
 }

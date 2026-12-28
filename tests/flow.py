@@ -21,10 +21,9 @@ async def main():
             await g.click('#replies button:has-text("What is")');await g.wait_for_timeout(500);await g.click('#replies button:has-text("Hold a slot")');await g.wait_for_timeout(500);await g.click('#replies button:has-text("Saturday")');await g.wait_for_timeout(500);ok('chat holds slot','Saturday, 10:00' in await T('#thread'))
             await g.click('#hc-b button');await g.wait_for_timeout(1300);await g.click('#hc-b button:has-text("okay")');ok('site crash okay','Nothing' in await T('#hc-m'));await g.click('#hc-b button');await g.click('#hc-b button:has-text("answer")');ok('site crash sent','call 112' in await T('#hc-m'))
             await g.click('#plates button >> nth=3');ok('plate swap','DL 3C' in await T('#big'))
-            await g.evaluate("document.querySelector('#cabs-n').value=300;document.querySelector('#cabs-n').dispatchEvent(new Event('input'))");ok('price 300 '+await T('#total'),(await g.evaluate("total.getBoundingClientRect().right<=innerWidth")))
+            ok('no price calculator',await g.locator('#price input').count()==0);ok('monthly fee','₹250'==await T('#fee'))
             await g.click('#drv-c button >> nth=2');await g.click('#drv-sel');ok('screen okay','Nobody else' in await T('#drv'));await g.click('#drv-next');ok('screen steps','All good' in await T('#drv'))
-            for k,t in(('screen','21,60,000'),('pro','26,09,700'),('lite','18,00,000')):
-                await g.click(f'#kits label:has([value={k}])');ok('kit '+k+' '+await T('#total'),t in await T('#total') and await g.evaluate("total.getBoundingClientRect().right<=innerWidth"))
+            for t in('₹3,000','₹4,200','₹5,999','₹7,499','₹999'):ok('price '+t,t in await T('#price'))
             await g.evaluate("document.querySelector('#model').scrollIntoView()");await g.wait_for_selector('#model.ready')
             for k,t in(('low','Air sensor reads low'),('high','Air sensor reads high'),('weak','Not sure'),('none','Nothing to report'),('leak','Air leak')):
                 await g.click(f'#md-k [data-k={k}]');ok('model '+k,t in await T('#md-v'))

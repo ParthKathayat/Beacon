@@ -57,15 +57,15 @@ Inside `site/`:
 
 | Kit | Price | What's in it |
 |---|---|---|
-| Lite | ₹3,000 | The plug: early warnings, the fleet board, crash messages |
-| Lite with screen | ₹4,200 | The same plug and a driver screen (₹1,200 add-on) |
-| Pro | ₹5,699 | The plug, one screen for engine alerts and the dashcam, video proof for claims |
+| **Pro** (main product) | ₹5,999 | Everything: the plug, a dashcam, one screen for both, crash messages, video proof for claims |
+| Plug with screen | ₹4,200 | The plug and a driver screen (₹1,200 add-on) |
+| Plug | ₹3,000 | Early warnings, the fleet board, crash messages |
 
-Each cab then costs ₹250 a month. Prices live in `KITS` and `FEE` in `site/data.js`, and the website and app both read them from there. The hardware is at concept stage.
+Each cab then costs ₹250 a month. Car owners pay ₹7,499 for Pro with the first year of service, then ₹999 a year. Prices live in `KITS`, `FEE` and `OWN` in `site/data.js`, and the website and app both read them from there. The hardware is at concept stage.
 
 ## Crash messages
 
-Every kit, including Lite, is meant to do this. A hard hit followed by a stop counts as a possible crash. The fleet manager is told straight away and the driver is asked if they're okay, on their screen if the cab has one or on their phone. With no answer in 15 seconds, the cab's emergency contacts are messaged with the time and place, without anyone pressing a button. Change the wait with `WAIT` in `site/data.js`.
+Every kit, including the plug alone, is meant to do this. A hard hit followed by a stop counts as a possible crash. The fleet manager is told straight away and the driver is asked if they're okay, on their screen if the cab has one or on their phone. With no answer in 15 seconds, the cab's emergency contacts are messaged with the time and place, without anyone pressing a button. Change the wait with `WAIT` in `site/data.js`.
 
 This is a simulation of the plan. The sensor isn't built, the way it tells a crash from a pothole hasn't been tested, and a badly damaged plug or no phone signal could stop a message going out.
 

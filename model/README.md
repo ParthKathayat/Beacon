@@ -52,6 +52,8 @@ Cause named, 10 trips after the alert (right / not sure / wrong):
 
 **What the machine learning adds:** we also tried it for raising the alarm. It caught only slightly more than the plain rule, so the plain rule does that job. The machine learning earns its place by naming air leaks correctly.
 
+**One limit against each car's own normal:** on the same practice faults, a fixed 10% limit for every car caught 44% of 3 mm leaks with 5.8 false alarms per 1,000 trips. Comparing each car with itself caught 86% with 0.9. Run `python3 test_fixed_limit.py` after `train.py` to repeat it.
+
 **A different car:** on one healthy Toyota Etios (80 trips, 56 of them after learning) it raised no alerts. That car has no airflow meter, so airflow was worked out from manifold pressure and engine speed.
 
 ## What it can't claim yet
